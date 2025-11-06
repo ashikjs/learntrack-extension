@@ -1,0 +1,23 @@
+﻿{
+    "manifest_version":  3,
+    "name":  "PocketSchool Progress Helper",
+    "description":  "Mark course content complete via a helper UI without changing app code.",
+    "version":  "0.1.0",
+    "permissions":  [
+                        "scripting",
+                        "storage",
+                        "activeTab"
+                    ],
+    "content_scripts":  [
+                            {
+                                "matches":  [
+                                                "https://www.pocketschool.academy/*",
+                                                "http://localhost:5173/*"
+                                            ],
+                                "js":  [
+                                           "src/content.js"
+                                       ],
+                                "run_at":  "document_idle"
+                            }
+                        ]
+}
